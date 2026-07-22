@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalidaNaga</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <meta http-equiv="refresh" content="5">
+</head>
+<body>
+  <header>
+    <h1>SalidaNaga</h1>
+    <p>Reporte de inventario procesado automaticamente</p>
+    <nav>
+      <a href="/">Reporte</a>
+      <a href="/productos">Productos / BOM</a>
+      <a href="/clasificaciones">Clasificaciones</a>
+      <a href="/exclusiones">Exclusiones</a>
+    </nav>
+  </header>
+  <main>
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <div class="card">
+      <div class="meta">
+        {% if source %}
+          Archivo origen: <strong>{{ source }}</strong>
+          {% if output %} | Salida: <strong>{{ output }}</strong>{% endif %}
+        {% else %}
+          Esperando reporte en la carpeta <strong>input/</strong>
+        {% endif %}
+      </div>
+
+      <div class="actions">
+        <form method="post" action="/reprocess"><button type="submit">Reprocesar ultimo</button></form>
+        {% if output %}<a class="btn secondary" href="/download/xlsx">Descargar XLSX</a>{% endif %}
+        <form method="post" action="/generate-txt"><button type="submit" class="secondary">Generar TXT materia prima</button></form>
+        {% if txt_output %}<a class="btn secondary" href="/download/txt">Descargar TXT</a>{% endif %}
+      </div>
+
+      {% if missing_bom %}
+      <div class="alert alert-warn">
+        Productos sin materia prima configurada: {{ missing_bom | join(', ') }}
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Clave</th>
+            <th>Descripcion</th>
+            <th>Cantidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            {% if row.row_type == 'section' %}
+            <tr class="section-row">
+              <td colspan="3">{{ row.section }}</td>
+            </tr>
+            {% else %}
+            <tr>
+              <td>{{ row.clave }}</td>
+              <td>{{ row.description }}</td>
+              <td>{% if row.quantity is none %}{% else %}{{ row.quantity }}{% endif %}</td>
+            </tr>
+            {% endif %}
+          {% else %}
+            <tr><td colspan="3">Sin datos procesados aun.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

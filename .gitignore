@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+data/
+output/
+input/*.xlsx
+input/*.xml
+*.db
+.DS_Store
+.pytest_cache/
+dist/
+build/
+*.egg-info/

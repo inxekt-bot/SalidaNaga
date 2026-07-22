@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clasificaciones - SalidaNaga</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <h1>Clasificaciones</h1>
+    <p>Secciones amarillas del reporte</p>
+    <nav>
+      <a href="/">Reporte</a>
+      <a href="/productos">Productos / BOM</a>
+      <a href="/clasificaciones">Clasificaciones</a>
+      <a href="/exclusiones">Exclusiones</a>
+    </nav>
+  </header>
+  <main>
+    <div class="card">
+      <form method="post" action="/clasificaciones/create" class="inline">
+        <label>Nombre<input name="name" required></label>
+        <label>Orden<input name="sort_order" type="number" value="0"></label>
+        <button type="submit">Agregar clasificacion</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Orden</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in classifications %}
+          <tr>
+            <form method="post" action="/clasificaciones/{{ c.id }}/update">
+              <td><input name="name" value="{{ c.name }}"></td>
+              <td><input name="sort_order" type="number" value="{{ c.sort_order }}"></td>
+              <td>
+                <button type="submit">Guardar</button>
+            </form>
+            <form method="post" action="/clasificaciones/{{ c.id }}/delete" style="display:inline">
+              <button type="submit" class="danger" onclick="return confirm('Eliminar clasificacion?')">Eliminar</button>
+            </form>
+              </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

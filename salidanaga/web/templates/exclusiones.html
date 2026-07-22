@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exclusiones - SalidaNaga</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <h1>Exclusiones</h1>
+    <p>Claves que no deben aparecer en el reporte procesado</p>
+    <nav>
+      <a href="/">Reporte</a>
+      <a href="/productos">Productos / BOM</a>
+      <a href="/clasificaciones">Clasificaciones</a>
+      <a href="/exclusiones">Exclusiones</a>
+    </nav>
+  </header>
+  <main>
+    <div class="card">
+      <form method="post" action="/exclusiones/create" class="inline">
+        <label>Clave<input name="clave" required></label>
+        <label>Motivo<input name="reason"></label>
+        <button type="submit">Agregar exclusion</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Clave</th>
+            <th>Motivo</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in exclusions %}
+          <tr>
+            <td>{{ item.clave }}</td>
+            <td>{{ item.reason }}</td>
+            <td>
+              <form method="post" action="/exclusiones/{{ item.clave }}/delete">
+                <button type="submit" class="danger">Quitar</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
